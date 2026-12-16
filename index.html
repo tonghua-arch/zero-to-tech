@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5ec">
+  <title>绵绵爱东东 · 一封情书</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #332020;
+      --muted: #755956;
+      --berry: #962c46;
+      --berry-dark: #752035;
+      --paper: #fbf5ec;
+      --rule: #e6d6cc;
+      --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 280px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at 83% 28%, #f7e6dd 0, transparent 46%), var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--berry-dark); outline-offset: 5px; }
+
+    .frame { width: min(1160px, calc(100% - 112px)); margin-inline: auto; }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 86px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .wordmark { display: flex; align-items: center; gap: 11px; font-family: var(--serif); }
+
+    .wordmark-heart {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border: 1px solid #ddbac0;
+      border-radius: 50%;
+      color: var(--berry);
+      font: 20px/1 Georgia, serif;
+    }
+
+    .edition, .footer { color: var(--muted); font-family: Georgia, var(--serif); }
+    .edition { font-size: .7rem; letter-spacing: .2em; }
+
+    .hero {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 82px);
+      padding-block: clamp(66px, 9vh, 124px);
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 20px;
+      color: var(--berry);
+      font-size: .78rem;
+      letter-spacing: .25em;
+    }
+
+    .kicker::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+
+    h1 {
+      margin: 0;
+      font: 700 clamp(3.1rem, 5.8vw, 5.45rem)/1.12 var(--serif);
+      letter-spacing: -.075em;
+    }
+
+    h1 span { color: var(--berry); }
+
+    .intro {
+      margin: 29px 0 35px;
+      color: var(--muted);
+      font: 1.05rem/2 var(--serif);
+      letter-spacing: .035em;
+    }
+
+    .pill {
+      border: 0;
+      border-radius: 100px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      min-height: 48px;
+      padding: 10px 23px;
+      background: var(--berry);
+      color: #fff8f2;
+      cursor: pointer;
+      font-size: .89rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .pill:hover { background: var(--berry-dark); transform: translateY(-2px); }
+    .pill span { font: 1.2rem/1 Georgia, serif; }
+
+    .postcard {
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      width: 100%;
+      aspect-ratio: 1.13;
+      border: 1px solid #e9c8cb;
+      border-radius: 25px;
+      overflow: hidden;
+      cursor: pointer;
+      background:
+        radial-gradient(ellipse at 45% 38%, #fff1eb 0, transparent 59%),
+        linear-gradient(142deg, #f3dbd8, #efc6cb 70%, #e7b4bd);
+      color: var(--berry);
+      box-shadow: 0 22px 54px -32px #9e4a5d88;
+    }
+
+    .postcard::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed #a7526655;
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .orbit {
+      position: absolute;
+      left: 3%;
+      top: 10%;
+      width: 93%;
+      height: 73%;
+      border: 1px solid #a7526639;
+      border-radius: 50%;
+      transform: rotate(-26deg);
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 7%;
+      border: 1px solid #fff7eb87;
+      border-radius: 50%;
+    }
+
+    .spark { position: absolute; font: 1.25rem/1 Georgia, serif; color: #a5445f; }
+    .spark-one { left: 15%; top: 29%; transform: rotate(-12deg); }
+    .spark-two { right: 13%; top: 36%; color: #873956; font-size: 1.65rem; }
+    .spark-three { left: 17%; bottom: 20%; color: #93435a; font-size: 1rem; }
+
+    .stamp {
+      position: absolute;
+      top: 10%;
+      right: 9%;
+      width: clamp(33px, 10%, 57px);
+      aspect-ratio: .84;
+      display: grid;
+      place-items: center;
+      border: 3px dotted #fff2e7;
+      background: #f8e7dd;
+      color: var(--berry);
+      font: 1.15rem/1 Georgia, serif;
+      transform: rotate(10deg);
+      box-shadow: 1px 2px 8px #98435e26;
+    }
+
+    .envelope {
+      position: absolute;
+      left: 21%;
+      bottom: 24%;
+      width: 58%;
+      aspect-ratio: 1.53;
+      transform: rotate(-8deg);
+      filter: drop-shadow(4px 15px 16px #7d2b4052);
+      transition: transform .35s ease;
+    }
+
+    .postcard:hover .envelope, .postcard:focus-visible .envelope {
+      transform: translateY(-5px) rotate(-5deg);
+    }
+
+    .envelope-back, .fold { position: absolute; inset: 0; border-radius: 5px; }
+    .envelope-back { background: #ac4058; }
+
+    .note {
+      position: absolute;
+      left: 14%;
+      bottom: 26%;
+      width: 72%;
+      height: 99%;
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 8%;
+      padding-top: 9%;
+      background: repeating-linear-gradient(0deg, transparent 0 15px, #c78b8322 15px 16px), #fff8ed;
+      border: 1px solid #f5e4d7;
+      border-radius: 4px;
+      color: #7e4250;
+      font: 700 clamp(.71rem, 1.5vw, 1.14rem)/1 var(--serif);
+      letter-spacing: .15em;
+      transform: rotate(7deg);
+      transition: transform .35s ease;
+    }
+
+    .note::before { content: "♡"; font: 1.1em/1 Georgia, serif; }
+    .postcard:hover .note, .postcard:focus-visible .note { transform: translateY(-8%) rotate(5deg); }
+
+    .fold-left { background: linear-gradient(130deg, #e99ca9, #d47a8c); clip-path: polygon(0 0, 60% 66%, 0 100%); }
+    .fold-right { background: linear-gradient(230deg, #e591a0, #cc6e84); clip-path: polygon(100% 0, 100% 100%, 41% 65%); }
+    .fold-bottom { background: linear-gradient(0deg, #df8396, #f0b0b6); clip-path: polygon(0 100%, 50% 45%, 100% 100%); }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 59%;
+      width: 18%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid #7c293d;
+      background: radial-gradient(circle at 32% 25%, #bb5367, #92324b 72%);
+      color: #ffe7df;
+      box-shadow: inset 0 0 0 3px #c5647566, 1px 3px 6px #7d2b4052;
+      font: clamp(.85rem, 2vw, 1.55rem)/1 Georgia, serif;
+      transform: translate(-50%, -50%);
+    }
+
+    .postcard-caption {
+      position: absolute;
+      bottom: 9%;
+      inset-inline: 8%;
+      color: #78424f;
+      font: .76rem/1.3 var(--serif);
+      letter-spacing: .2em;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 63px;
+      border-top: 1px solid var(--rule);
+      font-size: .76rem;
+      letter-spacing: .09em;
+    }
+
+    .footer span:last-child { color: var(--berry); font-size: 1rem; }
+
+    .letter {
+      width: min(550px, calc(100% - 36px));
+      padding: 0;
+      border: 1px solid #e6c9c9;
+      border-radius: 23px;
+      background: #fff8ef;
+      color: var(--ink);
+      box-shadow: 0 28px 85px #44202b4a;
+    }
+
+    .letter[open] { animation: unfold .28s ease-out both; }
+    .letter::backdrop { background: #39202b78; backdrop-filter: blur(4px); }
+
+    .letter-content {
+      position: relative;
+      padding: clamp(26px, 6vw, 52px);
+      border-top: 6px solid #d88b9b;
+    }
+
+    .letter h2 {
+      margin: 0 0 22px;
+      color: var(--berry);
+      font: 700 clamp(1.85rem, 6vw, 2.7rem)/1.2 var(--serif);
+    }
+
+    .letter p { margin: 0 0 15px; color: #59413e; font: 1rem/1.95 var(--serif); }
+    .letter .signature { margin: 23px 0; text-align: right; color: var(--berry); }
+    .letter form { text-align: center; }
+
+    .quiet-button {
+      border: 1px solid #d9b4ba;
+      border-radius: 100px;
+      background: transparent;
+      color: var(--berry);
+      padding: 9px 18px;
+      cursor: pointer;
+    }
+
+    .quiet-button:hover { background: #f8e5e5; }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 760px) {
+      .frame { width: min(510px, calc(100% - 44px)); }
+      .masthead { min-height: 65px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 47px 38px; }
+      h1 { font-size: clamp(2.8rem, 10vw, 4.35rem); }
+      .kicker { margin-bottom: 15px; }
+      .intro { margin: 19px 0 23px; font-size: .96rem; }
+      .postcard { border-radius: 20px; aspect-ratio: 1.19; }
+      .footer { min-height: 52px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead frame">
+    <div class="wordmark"><span class="wordmark-heart" aria-hidden="true">♡</span>绵绵寄信处</div>
+    <span class="edition" lang="en">LOVE LETTER</span>
+  </header>
+
+  <main class="hero frame">
+    <section aria-labelledby="title">
+      <p class="kicker">给东东的信</p>
+      <h1 id="title">绵绵<span>爱东东</span></h1>
+      <p class="intro">想把今天的好心情，<br>连同那句喜欢你，一起寄给你。</p>
+      <button class="pill" type="button" data-open-letter>打开情书 <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <button class="postcard" type="button" data-open-letter aria-label="拆开绵绵写给东东的情书">
+      <span class="orbit" aria-hidden="true"></span>
+      <span class="spark spark-one" aria-hidden="true">✧</span>
+      <span class="spark spark-two" aria-hidden="true">✦</span>
+      <span class="spark spark-three" aria-hidden="true">♡</span>
+      <span class="stamp" aria-hidden="true">♡</span>
+      <span class="envelope" aria-hidden="true">
+        <span class="envelope-back"></span>
+        <span class="note">东东亲启</span>
+        <span class="fold fold-left"></span>
+        <span class="fold fold-right"></span>
+        <span class="fold fold-bottom"></span>
+        <span class="seal">♥</span>
+      </span>
+      <span class="postcard-caption" aria-hidden="true">请东东亲手拆开</span>
+    </button>
+  </main>
+
+  <footer class="footer frame">
+    <span>寄件人 绵绵　·　收件人 东东</span><span aria-hidden="true">♡</span>
+  </footer>
+
+  <dialog class="letter" id="letter" aria-labelledby="letter-title">
+    <article class="letter-content">
+      <h2 id="letter-title">亲爱的东东</h2>
+      <p>今天也很喜欢你。</p>
+      <p>有时候走在路上，看到一件有趣的事，第一反应就是想讲给你听。后来发现，我有好多话只是想和你多聊一会儿。</p>
+      <p>以后也想和你一起吃好吃的、散没什么目的的步，慢慢把平常的日子过成我们两个都喜欢的样子。</p>
+      <p class="signature">爱你的绵绵 ♡</p>
+      <form method="dialog">
+        <button class="quiet-button" autofocus>收好这封信</button>
+      </form>
+    </article>
+  </dialog>
+
+  <script>
+    const letter = document.querySelector('#letter');
+
+    document.querySelectorAll('[data-open-letter]').forEach((button) => {
+      button.addEventListener('click', () => letter.showModal());
+    });
+  </script>
+</body>
+</html>
